@@ -108,22 +108,24 @@
                 bashHistory.enable = true;
               };
 
+              homeManager.extraSpecialArgs = {
+                pkgs-extra = pkgs;
+              };
+
               hm =
                 {
                   config,
                   lib,
-                  pkgs,
+                  pkgs-extra,
                   ...
                 }:
                 {
                   programs.git = {
                     enable = true;
-                    settings.user = {
-                      name = "Tester";
-                      email = "tester@example.com";
-                    };
+                    settings.user.name = "Tester";
+                    settings.user.email = "tester@example.com";
                   };
-                  home.packages = [ pkgs.hello ];
+                  home.packages = [ pkgs-extra.hello ];
                   fhsbox.exclude = [ "git" ];
                   fhsbox.ensureFiles = [ ".gitconfig" ];
                   assertions = [

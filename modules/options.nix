@@ -276,7 +276,7 @@ in
       };
 
       extraSpecialArgs = mkOption {
-        type = types.attrsOf types.anything;
+        type = types.lazyAttrsOf types.raw;
         default = { };
         example = lib.literalExpression "{ inherit inputs pkgs-unstable username; }";
         description = "傳遞給內部 Home Manager 模組的 extraSpecialArgs。";
